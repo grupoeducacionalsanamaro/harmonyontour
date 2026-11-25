@@ -53,7 +53,7 @@ const OFFERS = {
   azs6ubw5: "Entrada individual",
   yfkc12se: "Entrada individual (últimas entradas)",
   vt8lmjbk: "Promoción 2x1",
-  b6bidyqw: "Entrada Guayaquil",
+  b6bidyqw: "Entrada Lima", // creada para Guayaquil; desde 2026-11-25 se usa para Lima (13 feb 2027)
   jwzix3jd: "Pre-venta Guayaquil", // ya no se usa: Guayaquil pasó a entrada gratuita con postulación
 };
 

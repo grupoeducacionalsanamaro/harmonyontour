@@ -42,11 +42,11 @@ const SEDES = {
     slug: "lima",
     edicion: "03",
     pais: "Perú",
-    fecha: "Sábado 28 de noviembre de 2026",
+    fecha: "Sábado 13 de febrero de 2027",
     lugar: "Auditorio del Laboratorio Abbott · Av. César Vallejo 565, Lince",
     mapa: "https://maps.app.goo.gl/1YtFrERdDCPVG7988",
-    // Entrada liberada con postulación: el equipo aprueba los cupos (sin pago).
-    postulacion: { precio: "Entrada liberada", nota: "Sujeta a aprobación · 60 cupos", respuesta: "20 de noviembre" },
+    precio: "USD 49.99",
+    nota: "Entrada individual",
     speakers: ["Dra. Rafaela Melo", "Dra. Malu Lobato", "Dra. Andrea Mazzo", "Dra. Javiera Vergara"],
   },
 };
@@ -79,7 +79,7 @@ function buildConfirmationEmail({ nombre, sede, payUrl, tipoEntrada = "Individua
   const tipoTexto = info.promo2x1 ? (es2x1 ? "Promoción 2x1 (2 entradas)" : "Entrada individual (1 entrada)") : "";
   const post = info.postulacion || null;
   const precio = post ? post.precio : (es2x1 && info.precio2x1) || info.precio;
-  const notaPrecio = post ? post.nota : tipoTexto;
+  const notaPrecio = post ? post.nota : tipoTexto || info.nota || "";
   const hola = firstName(nombre);
   const subject = post
     ? `Recibimos tu postulación a Harmony On Tour ${info.ciudad}`

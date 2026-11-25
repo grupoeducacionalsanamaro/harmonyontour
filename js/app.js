@@ -48,7 +48,7 @@
     },
     {
       // Sede internacional.
-      id: "edicion-lima", num: "03", city: "Lima", date: "Perú · Sáb 28 nov 2026", tabDate: "Sáb 28 nov 2026",
+      id: "edicion-lima", num: "03", city: "Lima", date: "Perú · Sáb 13 feb 2027", tabDate: "Sáb 13 feb 2027",
       venue: "Auditorio Laboratorio Abbott · Av. César Vallejo 565, Lince, Lima",
       speakers: ["rafaela-melo", "malu-lobato", "andrea-mazzo", "javiera-vergara"],
       agenda: [
@@ -374,16 +374,6 @@
     var attr = ticketType(form) === "Promoción 2x1" ? "data-pay-2x1" : "data-pay-individual";
     return form.getAttribute(attr) || fallbackHref;
   }
-
-  // Postulaciones Lima: días restantes (cierran el 20 nov 2026 00:00, hora de Perú).
-  (function(){
-    var el = document.querySelector("[data-post-countdown]");
-    if(!el) return;
-    var ms = Date.parse("2026-11-20T00:00:00-05:00") - Date.now();
-    if(ms <= 0) return;
-    var days = Math.ceil(ms / 86400000);
-    el.textContent = days > 1 ? "· Quedan " + days + " días" : "· ¡Último día!";
-  })();
 
   // El bloque del acompañante solo se muestra al elegir la promoción 2x1.
   document.querySelectorAll('.reg-form input[name="tipo_entrada"]').forEach(function(radio){

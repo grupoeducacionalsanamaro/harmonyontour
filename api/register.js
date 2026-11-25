@@ -13,6 +13,10 @@ const PAY_OFFERS = {
   "Individual": "https://pay.hotmart.com/L107640931E?off=yfkc12se",
   "Promoción 2x1": "https://pay.hotmart.com/L107640931E?off=vt8lmjbk",
 };
+// Sedes con oferta propia (entrada individual). Lima: USD 49.99 (oferta creada para Guayaquil, reasignada a Lima).
+const PAY_BY_SEDE = {
+  "Lima — Perú": "https://pay.hotmart.com/L107640931E?off=b6bidyqw",
+};
 const SCK_BY_SEDE = {
   "Concepción — 17 de octubre": "HOT_CONCEPCION",
   "Antofagasta — 24 de octubre": "HOT_ANTOFAGASTA",
@@ -20,13 +24,11 @@ const SCK_BY_SEDE = {
 };
 
 // Sedes gratuitas con postulación (sin pago): el equipo aprueba los cupos.
-// Lima: postulaciones hasta el 19 nov 2026 (cierre 20 nov 00:00 hora de Perú).
-const SEDES_POSTULACION = {
-  "Lima — Perú": { cierre: Date.parse("2026-11-20T00:00:00-05:00") },
-};
+// Lima fue gratuita con postulación hasta el 25-nov-2026; desde entonces es de pago y sin cierre.
+const SEDES_POSTULACION = {};
 
 function buildPayUrl({ sede, submissionId, email, nombre, tipoEntrada }) {
-  const url = new URL(PAY_OFFERS[tipoEntrada] || PAY_OFFERS.Individual);
+  const url = new URL(PAY_BY_SEDE[sede] || PAY_OFFERS[tipoEntrada] || PAY_OFFERS.Individual);
   url.searchParams.set("sck", SCK_BY_SEDE[sede]);
   if (submissionId) url.searchParams.set("src", "JF" + submissionId);
   url.searchParams.set("email", email);
@@ -175,7 +177,7 @@ module.exports = async function handler(req, res) {
   }
   const postulacion = SEDES_POSTULACION[sede] || null;
   if (postulacion && Date.now() >= postulacion.cierre) {
-    fail(res, 400, "Las postulaciones para Lima cerraron el 19 de noviembre.");
+    fail(res, 400, "Las postulaciones para esta sede están cerradas.");
     return;
   }
   if (!SEDES.has(sede) || !PROFESIONES.has(profesion) || !NIVELES.has(nivel)) {
@@ -243,7 +245,8 @@ module.exports = async function handler(req, res) {
       "Correo del acompañante": acompEmail,
       "Otra profesión": profesionOtra,
       // Postulación: queda en revisión hasta que el equipo apruebe el cupo.
-      "Estado de inscripción": postulacion ? "En revisión" : "",
+      // Sedes de pago con oferta propia (Lima): se marcan como venta para que no aparezcan en el panel.
+      "Estado de inscripción": postulacion ? "En revisión" : PAY_BY_SEDE[sede] ? "Venta Hotmart" : "",
     };
     for (const [label, value] of Object.entries(acompFields)) {
       const qid = value && findQid(questions, label);

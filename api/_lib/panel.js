@@ -186,11 +186,22 @@ function toPostulacion(sub, ids) {
   };
 }
 
+// Desde el 25-nov-2026 Lima es de pago (Hotmart): esas inscripciones no son postulaciones
+// y no aparecen en el panel. Se marcan "Venta Hotmart"; las que llegan sin estado
+// (formulario directo de Jotform) se excluyen por fecha.
+const VENTA = "Venta Hotmart";
+const INICIO_VENTA = "2026-11-25";
+function esPostulacion(s, ids) {
+  const estado = answerOf(s, ids.estado);
+  if (estado === VENTA) return false;
+  return Boolean(estado) || String(s.created_at || "") < INICIO_VENTA;
+}
+
 async function listPostulaciones(apiKey) {
   const ids = await fieldIds(apiKey);
   const subs = await jotformGet(`/form/${FORM_ID}/submissions?limit=1000&orderby=created_at`, apiKey);
   const list = (Array.isArray(subs) ? subs : [])
-    .filter((s) => s.status !== "DELETED" && SEDES_PANEL.has(answerOf(s, ids.sede)))
+    .filter((s) => s.status !== "DELETED" && SEDES_PANEL.has(answerOf(s, ids.sede)) && esPostulacion(s, ids))
     .map((s) => toPostulacion(s, ids))
     .sort((a, b) => String(a.fecha).localeCompare(String(b.fecha)));
   return { ids, list };

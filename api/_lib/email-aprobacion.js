@@ -6,11 +6,11 @@ const { sendEmail, esc, SEDES, SITE, REPLY_TO } = require("./email");
 
 const INFO = SEDES["Lima — Perú"];
 
-// 28 nov 2026, 10:00–14:00 hora de Perú (UTC-5) = 15:00–19:00 UTC.
+// 13 feb 2027, 10:00–14:00 hora de Perú (UTC-5) = 15:00–19:00 UTC.
 const CALENDAR_URL = "https://calendar.google.com/calendar/render?" + new URLSearchParams({
   action: "TEMPLATE",
   text: "Harmony On Tour Lima",
-  dates: "20261128T150000Z/20261128T190000Z",
+  dates: "20270213T150000Z/20270213T190000Z",
   location: INFO.lugar ? `${INFO.lugar}, Lima, Perú` : "Lima, Perú",
   details: `Harmony On Tour LATAM 2026 · Edición 03 Lima. Cronograma: ${SITE}/?cronograma=lima#cronograma`,
 }).toString();

@@ -9,7 +9,6 @@
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#0a0908">
-<script src="/js/postulacion.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
@@ -186,10 +185,6 @@
   .promo-pill.pill-gold{ background:rgba(255,209,0,.1); border-color:rgba(255,209,0,.55); }
   .promo-pill s{ color:var(--silver); }
   @media (max-width:359px){ .promo-pill s{ display:none; } }
-  /* Postulación Lima: abierta hasta el 19 nov; js/postulacion.js agrega .postulacion-cerrada al <html> después */
-  .closed-only{ display:none !important; }
-  .postulacion-cerrada .open-only{ display:none !important; }
-  .postulacion-cerrada .closed-only{ display:revert !important; }
   .price-note{ display:block; margin-top:4px; font-family:var(--font-body); font-size:13px; font-weight:500; color:var(--silver); letter-spacing:0; }
   .ticket-type{ border:0; margin:4px 0 0; padding:0; display:grid; grid-template-columns:1fr 1fr; gap:10px; }
   .ticket-type legend{ font-size:12px; color:var(--silver); font-weight:500; margin-bottom:6px; padding:0; }
@@ -338,7 +333,7 @@
   .intl-city{ font-size:clamp(46px,6vw,76px); }
   .intl-badge{ background:linear-gradient(90deg,#ffd100,#ffe36b); color:#1a1300 !important; border-color:#ffd100 !important; font-weight:700; }
   .intl-fields{ margin-top:22px; }
-  /* Escritorio: con el formulario de Lima abierto, explica el proceso de postulación en el espacio libre */
+  /* Escritorio: con el formulario de Lima abierto, explica cómo asegurar el cupo en el espacio libre */
   .intl-process{ display:none; }
   @media (min-width:860px){
     .ticket-intl:has(#form-lima:not(.hidden-form)) .intl-process{ display:block; animation:field-in .45s ease both; }
@@ -739,7 +734,7 @@
     <div class="wrap hero-inner">
       <p class="eyebrow reveal">HARMONY INSTITUTO INTERNACIONAL PRESENTA</p>
       <div class="promo-pills reveal">
-        <p class="promo-pill pill-gold open-only"><span class="pp-tag pp-gold">Lima</span> <span>Entrada gratuita</span> <b>Postula</b></p>
+        <p class="promo-pill pill-gold"><span class="pp-tag pp-gold">Lima</span> <span>13 feb 2027</span> <b>Asegura tu cupo</b></p>
       </div>
       <h1 class="reveal">HARMONY<br>ON TOUR <span class="accent">LATAM</span></h1>
       <p class="hero-tagline reveal">Una actualización necesaria.</p>
@@ -907,7 +902,7 @@
         <div class="intl-head">
           <p class="eyebrow">EDICIÓN INTERNACIONAL · PERÚ</p>
           <h3 class="intl-title">Harmony llega por primera vez a <span class="accent">Perú</span></h3>
-          <p class="route-sub">Por primera vez, Harmony Instituto Internacional estará de forma presencial en Perú: una jornada única en Lima con docentes Harmony y speakers invitadas de AFORMI desde Brasil. La entrada es gratuita, con cupos exclusivos sujetos a aprobación.</p>
+          <p class="route-sub">Por primera vez, Harmony Instituto Internacional estará de forma presencial en Perú: una jornada única en Lima con docentes Harmony y speakers invitadas de AFORMI desde Brasil. Los cupos son limitados: asegura el tuyo.</p>
         </div>
 
         <article class="ticket ticket-intl">
@@ -918,20 +913,19 @@
             <h3 class="ticket-city intl-city">Lima</h3>
             <p class="ticket-edition">Edición 03 · Perú · Cupos limitados</p>
             <dl class="ticket-fields intl-fields">
-              <div class="tf"><dt>Fecha</dt><dd>Sáb 28 nov 2026</dd></div>
+              <div class="tf"><dt>Fecha</dt><dd>Sáb 13 feb 2027</dd></div>
               <div class="tf"><dt>Horario</dt><dd><span class="nw">10:00 – 14:00</span> hrs</dd></div>
               <div class="tf tf-wide"><dt>Lugar</dt><dd>Auditorio del Laboratorio Abbott<span class="price-note">Av. César Vallejo 565, Lince · Lima</span><a class="ticket-link" href="https://maps.app.goo.gl/1YtFrERdDCPVG7988" target="_blank" rel="noopener" aria-label="Ver ubicación del Auditorio del Laboratorio Abbott en Google Maps">Ver ubicación →</a></dd></div>
               <div class="tf tf-wide"><dt>Speakers</dt><dd><span class="nw">Dra. Melo</span> · <span class="nw">Dra. Lobato</span> · <span class="nw">Dra. Mazzo</span> · <span class="nw">Dra. Vergara</span><br><a class="ticket-link" href="#edicion-lima">Ver equipo →</a> <a class="ticket-link" href="#cronograma" data-agenda="edicion-lima">Ver cronograma →</a></dd></div>
             </dl>
-            <aside class="intl-process" aria-label="Cómo funciona la postulación">
-              <h4>Cómo funciona la postulación</h4>
-              <p class="ip-sub">La entrada es gratuita y los cupos son exclusivos: cada solicitud pasa por una revisión del equipo Harmony.</p>
+            <aside class="intl-process" aria-label="Cómo asegurar tu cupo">
+              <h4>Cómo asegurar tu cupo</h4>
+              <p class="ip-sub">Los cupos son limitados y se asignan por orden de inscripción y pago.</p>
               <ol>
-                <li><div><b>Postula</b><span>Completa el formulario con tus datos. Recibirás un correo confirmando tu solicitud. Postulaciones hasta el 19 de noviembre.</span></div></li>
-                <li><div><b>Revisión</b><span>Nuestro equipo evalúa cada postulación. Hay 60 cupos, con prioridad para profesionales de la salud.</span></div></li>
-                <li><div><b>Respuesta</b><span>Te escribiremos por correo a más tardar el 20 de noviembre.</span></div></li>
-                <li><div><b>Confirma tu cupo</b><span>Si eres aprobado(a), recibirás tu ticket con un código personal. Confírmalo dentro de 72 horas para mantener tu lugar.</span></div></li>
-                <li><div><b>Día de la jornada</b><span>Presenta tu código en el ingreso: sábado 28 de noviembre, 10:00 hrs, en Lima.</span></div></li>
+                <li><div><b>Inscríbete</b><span>Completa el formulario con tus datos. Te enviaremos un correo con el resumen y tu enlace de pago.</span></div></li>
+                <li><div><b>Completa el pago</b><span>Pago seguro a través de Hotmart. Tu cupo queda asegurado una vez confirmado el pago.</span></div></li>
+                <li><div><b>Recibe tu confirmación</b><span>Hotmart te enviará el comprobante de compra a tu correo.</span></div></li>
+                <li><div><b>Día de la jornada</b><span>Sábado 13 de febrero de 2027, 10:00 hrs, en el Auditorio del Laboratorio Abbott (Lince, Lima).</span></div></li>
               </ol>
               <p class="ip-note">Revisa también tu bandeja de spam o promociones para no perderte nuestros correos.</p>
             </aside>
@@ -941,23 +935,20 @@
 
           <div class="intl-side ticket-stub">
             <div class="intl-price">
-              <span class="presale-badge">Cupos exclusivos</span>
-              <span class="intl-label">Valor de la entrada</span>
-              <span class="intl-amount">Gratuita</span>
-              <span class="intl-was">Sujeta a aprobación · <b>60 cupos</b></span>
-              <span class="presale-deadline open-only"><span>Postula <b>hasta el 19 de noviembre</b></span><span data-post-countdown></span></span>
-              <span class="presale-deadline closed-only"><span><b>Postulaciones cerradas</b> · respuestas hasta el 20 de noviembre</span></span>
-              <span class="intl-mode">Modalidad presencial · Respuesta por correo antes del 20 de noviembre</span>
+              <span class="presale-badge">Cupos limitados</span>
+              <span class="intl-label">Inscripciones abiertas</span>
+              <span class="intl-amount">Asegura tu cupo</span>
+              <span class="intl-was">Sábado 13 de febrero de 2027 · <b>Lima</b></span>
+              <span class="intl-mode">Modalidad presencial · Entrada individual · Pago seguro vía Hotmart</span>
             </div>
             <div class="intl-stub">
               <span class="stub-no">Ticket Nº 03<b>LIMA</b></span>
               <span class="barcode" aria-hidden="true"></span>
             </div>
 
-            <button type="button" class="btn btn-primary btn-small js-toggle-form open-only" data-target="form-lima">Postular a mi cupo — Lima</button>
-            <button type="button" class="btn btn-small btn-closed closed-only" disabled>Postulaciones cerradas</button>
+            <button type="button" class="btn btn-primary btn-small js-toggle-form" data-target="form-lima">Asegurar mi cupo — Lima</button>
 
-                  <form class="reg-form hidden-form open-only" id="form-lima" data-sede="Lima — Perú" data-city="Lima" novalidate>
+                  <form class="reg-form hidden-form" id="form-lima" data-sede="Lima — Perú" data-city="Lima" data-sck="HOT_LIMA" data-pay-individual="https://pay.hotmart.com/L107640931E?off=b6bidyqw" novalidate>
                     <div class="reg-panel">
                       <div class="field">
                         <label for="nombre-lima">Nombre y Apellido</label>
@@ -1001,14 +992,15 @@
 
                       <p class="reg-msg error" role="alert"></p>
 
-                      <button type="submit" class="btn btn-primary btn-small">Enviar postulación</button>
+                      <button type="submit" class="btn btn-primary btn-small">Enviar inscripción</button>
                       <p class="reg-fallback">¿Problemas al enviar? <a href="https://form.jotform.com/262586485506064?dropdown0=Lima%20%E2%80%94%20Per%C3%BA" target="_blank" rel="noopener">Complétalo aquí</a>.</p>
 
                       <div class="reg-success">
                         <span class="check">✅</span>
-                        <h4>¡Recibimos tu postulación!</h4>
-                        <p>Nuestro equipo revisará tu solicitud y te responderemos por correo a más tardar el 20 de noviembre. Si tu cupo es aprobado, recibirás tu ticket de acceso personal.</p>
-                        <p class="reg-mail-note" hidden>Te enviamos un correo a <b class="reg-mail-to"></b> con el resumen de tu postulación.</p>
+                        <h4>¡Tu preinscripción quedó registrada!</h4>
+                        <p>Para asegurar tu cupo en Lima, completa ahora el pago.</p>
+                        <p class="reg-mail-note" hidden>Te enviamos un correo a <b class="reg-mail-to"></b> con los detalles de tu jornada y el enlace de pago.</p>
+                        <a class="btn btn-primary" href="https://pay.hotmart.com/L107640931E?off=b6bidyqw&amp;sck=HOT_LIMA" data-pay-link target="_blank" rel="noopener">Finalizar inscripción — Ir a pago</a>
                       </div>
                     </div>
                   </form>
@@ -1031,7 +1023,7 @@
           <select id="cert-sede" name="sede" required>
             <option value="concepcion" selected>Concepción — 17 de octubre</option>
             <option value="antofagasta">Antofagasta — 24 de octubre</option>
-            <option value="lima" disabled>Lima — 28 de noviembre (próximamente)</option>
+            <option value="lima" disabled>Lima — 13 de febrero de 2027 (próximamente)</option>
           </select>
         </div>
         <div class="field">
