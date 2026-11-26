@@ -78,6 +78,21 @@ function rateLimited(ip) {
   return recent.length > RATE_MAX;
 }
 
+// Límite por correo (por instancia): máx. 3 inscripciones por correo cada hora.
+// Evita usar el formulario para inundar de correos la bandeja de un tercero.
+const EMAIL_WINDOW_MS = 60 * 60 * 1000;
+const EMAIL_MAX = 3;
+const emailHits = new Map();
+
+function emailLimited(email) {
+  const now = Date.now();
+  const recent = (emailHits.get(email) || []).filter((t) => now - t < EMAIL_WINDOW_MS);
+  recent.push(now);
+  emailHits.set(email, recent);
+  if (emailHits.size > 5000) emailHits.clear();
+  return recent.length > EMAIL_MAX;
+}
+
 function clientIp(req) {
   return String(req.headers["x-real-ip"] || req.headers["x-forwarded-for"] || "")
     .split(",")[0]
@@ -143,7 +158,7 @@ module.exports = async function handler(req, res) {
   // Anti-bots: campo trampa lleno o formulario enviado en menos de 2,5 s.
   // Se responde "éxito" sin registrar nada para no darle pistas al bot.
   const tiempo = Number(body.t);
-  if (String(body.empresa || "").trim() !== "" || (Number.isFinite(tiempo) && tiempo > 0 && tiempo < 2500)) {
+  if (String(body.empresa || "").trim() !== "" || !Number.isFinite(tiempo) || tiempo < 2500) {
     console.warn("register: envío descartado por anti-bot", { ip: clientIp(req) });
     res.status(200).json({ success: true, submissionId: null });
     return;
@@ -199,6 +214,10 @@ module.exports = async function handler(req, res) {
   }
   if (!/^\+?[0-9\s()\-.]{8,25}$/.test(whatsapp) || whatsapp.replace(/[^0-9]/g, "").length < 8) {
     fail(res, 400, "Ingresa un número de WhatsApp válido.");
+    return;
+  }
+  if (emailLimited(email)) {
+    fail(res, 429, "Ya recibimos varias inscripciones con este correo. Revisa tu bandeja de entrada o escríbenos a info@sanamaro.cl.");
     return;
   }
   if (acompEmail && (!isValidEmail(acompEmail) || acompEmail === email)) {

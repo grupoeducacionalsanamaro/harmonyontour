@@ -61,6 +61,7 @@ const SEDES = {
   HOT_CONCEPCION: "Concepción",
   HOT_ANTOFAGASTA: "Antofagasta",
   HOT_GUAYAQUIL: "Guayaquil",
+  HOT_LIMA: "Lima",
 };
 
 function safeEqual(a, b) {

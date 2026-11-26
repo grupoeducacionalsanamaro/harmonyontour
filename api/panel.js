@@ -19,7 +19,7 @@ const SITE = "https://harmonyontour.sanamaro.cl";
 
 // Intentos de ingreso por IP (por instancia): frena a quien pruebe contraseñas.
 const LOGIN_WINDOW_MS = 15 * 60 * 1000;
-const LOGIN_MAX = 8;
+const LOGIN_MAX = 5;
 const attempts = new Map();
 
 function tooManyAttempts(ip) {
@@ -78,9 +78,20 @@ module.exports = async function handler(req, res) {
     res.status(503).json({ ok: false, error: "El panel aún no está configurado (falta PANEL_PASSWORD en Vercel)." });
     return;
   }
-  if (req.method === "POST" && !originOk(req)) {
-    res.status(403).json({ ok: false, error: "Origen no permitido." });
+  if (req.method !== "GET" && req.method !== "POST") {
+    res.status(405).json({ ok: false, error: "Método no permitido." });
     return;
+  }
+  if (req.method === "POST") {
+    // Solo desde el propio panel: Origin obligatorio y cuerpo JSON (bloquea CSRF con formularios).
+    if (!originOk(req, true)) {
+      res.status(403).json({ ok: false, error: "Origen no permitido." });
+      return;
+    }
+    if (!String(req.headers["content-type"] || "").toLowerCase().startsWith("application/json")) {
+      res.status(415).json({ ok: false, error: "Formato no soportado." });
+      return;
+    }
   }
 
   // ----- Ingreso / salida -----
@@ -95,8 +106,10 @@ module.exports = async function handler(req, res) {
       res.status(400).json({ ok: false, error: "Selecciona tu rol." });
       return;
     }
-    if (!passwordOk(String(password || ""))) {
+    if (!passwordOk(String(password || "").slice(0, 200))) {
       attempts.get(ip).push(Date.now());
+      // Pausa en cada intento fallido: hace muy lento probar contraseñas en masa.
+      await new Promise((r) => setTimeout(r, 1200));
       res.status(401).json({ ok: false, error: "Contraseña incorrecta." });
       return;
     }

@@ -37,7 +37,7 @@ const ALLOWED_ORIGINS = new Set([
 ]);
 
 const COOKIE = "hot_panel";
-const SESSION_MS = 12 * 60 * 60 * 1000;
+const SESSION_MS = 8 * 60 * 60 * 1000;
 
 // ---------- Sesión ----------
 
@@ -92,9 +92,10 @@ function sessionCookie(value, maxAgeSeconds) {
 }
 
 // Bloquea peticiones POST desde otros sitios (además de SameSite=Strict).
-function originOk(req) {
+// strict: exige el header Origin (los navegadores siempre lo envían en POST/fetch).
+function originOk(req, strict = false) {
   const origin = req.headers.origin;
-  return !origin || ALLOWED_ORIGINS.has(origin);
+  return origin ? ALLOWED_ORIGINS.has(origin) : !strict;
 }
 
 // ---------- Enlaces de confirmación ----------
